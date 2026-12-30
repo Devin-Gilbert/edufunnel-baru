@@ -1,45 +1,28 @@
-// Chat widget EduFunnel -> n8n (Chat Trigger + AI Agent)
-// Isi N8N_CHAT_URL dengan "Production URL" dari node "When chat message received".
+// EduFunnel chat widget connected to the local n8n AI Agent.
 import { createChat } from "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js";
 
-const N8N_CHAT_URL = "https://earthy-consumer-bullwhip.ngrok-free.dev/webhook/e1f6bd86-ed16-4177-95ea-f543e070f1af/chat";
+const N8N_CHAT_URL = "https://earthy-consumer-bullwhip.ngrok-free.dev/webhook/7c747bf0-7833-4c26-ae8d-9dcf34eba76f/chat";
 
-let chatStarted = false;
-
-window.initN8nChat = function () {
-  if (chatStarted) return;
-
-  if (N8N_CHAT_URL.startsWith("PASTE_")) {
-    console.warn("EduFunnel chat: N8N_CHAT_URL belum diisi di js/n8n-chat.js");
-    return;
-  }
-
-  chatStarted = true;
-
-  createChat({
-    webhookUrl: N8N_CHAT_URL,
-    webhookConfig: {
-      method: "POST",
-      headers: {
-        // Melewati halaman peringatan ngrok (free) agar fetch dari browser tidak diblokir.
-        "ngrok-skip-browser-warning": "true"
-      }
-    },
-    mode: "window",
-    showWelcomeScreen: false,
-    loadPreviousSession: false,
-    initialMessages: [
-      "Halo! Aku asisten EduFunnel.",
-      "Tanya apa saja soal data funnel penerimaan mahasiswa."
-    ],
-    i18n: {
-      en: {
-        title: "EduFunnel Assistant",
-        subtitle: "Terhubung ke n8n",
-        footer: "",
-        getStarted: "Mulai chat",
-        inputPlaceholder: "Tulis pertanyaanmu..."
-      }
+createChat({
+  webhookUrl: N8N_CHAT_URL,
+  webhookConfig: {
+    method: "POST",
+    headers: { "ngrok-skip-browser-warning": "true" }
+  },
+  mode: "window",
+  showWelcomeScreen: false,
+  loadPreviousSession: false,
+  initialMessages: [
+    "Halo! 👋",
+    "Saya EduFunnel Assistant. Tanyakan data funnel penerimaan 2025, seperti jumlah pengunjung, pendaftar, peserta tes, daftar ulang, dan mahasiswa yang berkuliah."
+  ],
+  i18n: {
+    en: {
+      title: "EduFunnel Assistant",
+      subtitle: "Terhubung ke n8n",
+      footer: "",
+      getStarted: "Mulai chat",
+      inputPlaceholder: "Tulis pertanyaanmu..."
     }
-  });
-};
+  }
+});

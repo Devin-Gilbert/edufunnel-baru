@@ -575,6 +575,7 @@ async function fetchEduFunnelData() {
     `;
 
     appData = await fetchSupabaseData();
+    window.eduFunnelLiveData = appData;
     activeDataSource = "SUPABASE";
     console.info("EduFunnel data source: SUPABASE");
 
@@ -607,6 +608,7 @@ async function fetchEduFunnelData() {
       }
 
       appData = fallbackData;
+      window.eduFunnelLiveData = appData;
       activeDataSource = "json-fallback";
       console.warn("EduFunnel data source: JSON FALLBACK", fallbackData);
       setupNavigation();

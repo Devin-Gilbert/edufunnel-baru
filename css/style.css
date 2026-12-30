@@ -659,13 +659,104 @@ canvas {
 }
 
 
-/* n8n chat widget: tampil hanya di dashboard */
-body:not(.dashboard-active) .chat-window-wrapper {
+/* EduFunnel data chat: tampil hanya di dashboard */
+body:not(.dashboard-active) .edu-chat-launcher,
+body:not(.dashboard-active) .edu-chat-panel {
   display: none;
 }
 
-:root {
-  --chat--color-primary: #3b82f6;
-  --chat--window--z-index: 1000;
-  --chat--toggle--z-index: 1000;
+.edu-chat-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: #4f8cff;
+  color: #fff;
+  box-shadow: 0 10px 28px #0003;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.edu-chat-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  z-index: 1001;
+  display: flex;
+  width: min(380px, calc(100vw - 32px));
+  height: min(560px, calc(100vh - 130px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dbe2ef;
+  border-radius: 16px;
+  background: #f8fafc;
+  box-shadow: 0 18px 48px #0f172a35;
+  color: #111827;
+}
+
+.edu-chat-panel[hidden] { display: none; }
+
+.edu-chat-header {
+  padding: 18px 20px;
+  background: #11162f;
+  color: #fff;
+}
+
+.edu-chat-header h2 { margin: 0; font-size: 18px; }
+.edu-chat-header p { margin: 5px 0 0; color: #cbd5e1; font-size: 13px; }
+
+.edu-chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.edu-chat-message {
+  max-width: 88%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.edu-chat-message.assistant { align-self: flex-start; background: #fff; }
+.edu-chat-message.user { align-self: flex-end; background: #1db59e; color: #fff; }
+
+.edu-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #d1d5db;
+  background: #fff;
+}
+
+.edu-chat-form input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  font: inherit;
+}
+
+.edu-chat-form button {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: #4f8cff;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .edu-chat-launcher { right: 16px; bottom: 16px; }
+  .edu-chat-panel { right: 12px; bottom: 84px; height: min(70vh, 560px); }
 }
